@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#ffffff">
+<title>OY – Crew am Tisch · Prototyp v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1840B4;--navy:#0B2545;--mint:#E0F1EB;--ink:#000}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:#ececec;min-height:100vh;display:flex;align-items:center;justify-content:center;gap:36px;padding:20px;color:#000}
+.side{width:190px;font-size:12px;line-height:1.5;flex:none}
+.side h1{font-size:15px;margin-bottom:8px;font-weight:600}
+.side button{display:block;width:100%;text-align:left;border:1.5px solid #000;background:#fff;border-radius:10px;padding:5px 10px;margin:3px 0;font:inherit;cursor:pointer}
+.side button.on{background:#000;color:#fff}
+.side small{opacity:.55;display:block;margin-top:10px}
+#wrap{width:393px;height:852px;flex:none;position:relative}
+#phone{position:absolute;inset:0;background:#fff;border-radius:46px;overflow:hidden;box-shadow:0 0 0 10px #111,0 30px 60px rgba(0,0,0,.2)}
+.scr{position:absolute;inset:0;background:#fff;transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .35s;transform:translateX(100%);opacity:0;pointer-events:none;overflow:hidden}
+.scr.on{transform:none;opacity:1;pointer-events:auto;z-index:2}
+.scr.out{transform:translateX(-30%);opacity:0;z-index:1}
+.a{position:absolute}
+.h1{position:absolute;left:16px;width:361px;font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:70px;color:#000}
+.h2{position:absolute;left:16px;width:361px;font-size:32px;font-weight:400;letter-spacing:-.02em;line-height:38px}
+.blue{color:var(--blue)}.navy{color:var(--navy)}
+.btn{position:absolute;width:220px;height:56px;border:none;background:none;cursor:pointer;transition:transform .12s}
+.btn svg{position:absolute;left:-1px;top:-1px;width:223px;height:58px;overflow:visible}
+.btn span{position:absolute;inset:0;display:grid;place-items:center;font:600 20px Inter;color:#fff}
+.btn.o span{color:#000}
+.btn:active{transform:scale(.95) rotate(-1deg)}
+.info{position:absolute;left:341px;top:64px;width:36px;height:36px;border:none;background:none;cursor:pointer}
+.info svg{width:38px;height:38px}
+.dots{position:absolute;left:16px;top:68px;display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid #0d0d0d}
+.dots i.d{background:#0d0d0d}.dots i.c{background:#1f4fd9;border-color:#1f4fd9;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.4)}}
+.run{animation:run 1.1s cubic-bezier(.5,0,.9,.6) forwards!important}
+@keyframes run{from{transform:translateX(0)}to{transform:translateX(460px)}}
+.lb,.wedge{transform-box:view-box}.lb{transform-origin:522px 207px}.wedge{transform-origin:522px 208px;transform:scaleY(0)}
+.talk .lb{animation:mouth .26s infinite alternate ease-in-out}.talk .wedge{animation:wedge .26s infinite alternate ease-in-out}
+@keyframes mouth{to{transform:rotate(-9deg)}}@keyframes wedge{to{transform:scaleY(1)}}
+.bob{animation:bob .5s infinite alternate ease-in-out}
+@keyframes bob{to{transform:translateY(-8px) rotate(-2deg)}}
+.step{opacity:0;position:absolute;left:16px;width:361px;height:52px;display:flex;gap:16px}
+.step b svg{position:absolute;left:0;top:0;width:48px;height:48px;overflow:visible}.step b span{position:relative}
+.step b{flex:none;position:relative;width:48px;height:48px;margin-top:2px;border-radius:50%;background:none;color:var(--navy);display:grid;place-items:center;font:600 20px Inter}
+.step p{font-size:22px;line-height:26px;color:var(--navy);letter-spacing:-.01em}
+.step.o{height:38px;gap:18px;--navy:#000}.step.o b{background:#fff;border:2.5px solid var(--navy);border-radius:52% 48% 50% 50%/50% 54% 46% 50%;width:38px;height:38px;margin-top:0;font-size:18px}.step.o p{font-weight:600;margin-top:5px}
+#steps3 .step p{margin-top:13px}
+.step.in{animation:stepin .6s cubic-bezier(.3,1.3,.4,1) forwards}
+@keyframes stepin{0%{opacity:0;transform:translateY(18px) scale(.96)}100%{opacity:1;transform:none}}
+.chomp #jaw{animation:chomp .38s ease-in-out 4}
+@keyframes chomp{0%,100%{transform:rotate(0)}50%{transform:rotate(17deg)}}
+.chill{position:relative}.chill img{position:absolute;left:0;top:0;width:279px}
+.chill.go #flw{animation:flw3 3.8s ease-in-out forwards}
+.chill.go #wng{animation:wng3 3.8s ease-in-out forwards}
+@keyframes flw3{0%{transform:none}12%{transform:translate(0,-9px) rotate(8deg)}50%{transform:translate(-21px,26px) rotate(-8deg)}60%{transform:translate(-21px,26px) rotate(-2deg)}70%{transform:translate(-21px,26px) rotate(-12deg)}80%,100%{transform:translate(-21px,26px) rotate(-6deg)}}
+@keyframes wng3{0%{transform:none}30%{transform:rotate(-2deg)}50%{transform:rotate(-4deg)}60%{transform:rotate(-3deg)}100%{transform:rotate(-3.5deg)}}
+.seat{position:absolute;width:120px;height:117px;cursor:pointer}
+.seat svg{width:120px;height:117px;overflow:visible}
+.seat:active{transform:scale(.94)}
+.plus{position:absolute;left:78px;top:553px;width:80px;height:80px;border:1.5px dashed #969696;border-radius:50%;display:grid;place-items:center;font:600 24px Inter;color:#969696;cursor:pointer}
+.ring{position:absolute;border:2.5px solid var(--blue);border-radius:50%;animation:pulse 1.6s infinite;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.35);opacity:0}}
+.toast{position:absolute;left:50%;top:104px;transform:translate(-50%,-400%);opacity:0;background:#000;color:#fff;padding:12px 22px;border-radius:40px 34px 38px 36px;font:600 16px Inter;z-index:30;transition:transform .45s cubic-bezier(.3,1.4,.4,1),opacity .25s;white-space:nowrap}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.card{position:absolute;overflow:visible;pointer-events:auto;cursor:text}
+.slot{position:absolute;top:366px;width:52px;height:28px;text-align:center;font:600 28px/28px Inter;color:#0d0d0d}
+.line.act{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:.15}}
+.line{position:absolute;top:393px;width:52px;height:4px;background:#0d0d0d;border-radius:3px}
+#guess{position:absolute;opacity:0;left:0;top:284px;width:100%;height:171px;font-size:16px}
+.sheet{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.3);display:none}
+.sheet.on{display:block}
+.sheet>div{position:absolute;inset:60px 0 0;background:#fff;border-radius:36px 36px 0 0;animation:up .35s}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.bar{position:absolute;left:0;top:76px;width:276px;height:11px}
+.fillw{position:absolute;left:3px;top:77px;height:9px;background:#000;border-radius:5px;width:0}
+.fp{position:absolute;opacity:0}
+.hit{position:absolute;border:none;background:none;border-radius:50%;cursor:pointer;z-index:4}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.pop{position:absolute;inset:0;z-index:25;background:rgba(0,0,0,.35);display:none}
+.pop.on{display:flex;align-items:center;justify-content:center}
+.pop>div{position:relative;width:calc(100% - 32px);background:#fff;border-radius:34px;padding:36px 28px 34px;animation:up .35s}
+.pop h3{font:600 28px/32px Inter;letter-spacing:-.02em;margin-bottom:28px;text-align:center}
+.av{width:110px;height:110px;margin:0 auto 14px;position:relative;cursor:pointer}
+.av svg{width:110px;height:110px;overflow:visible}
+.av small{display:block;text-align:center;font:500 13px Inter;color:#1840B4;margin-top:4px}
+.pop input[type=text]{width:100%;border:3px solid #0d0d0d;border-radius:22px 18px 24px 20px;padding:13px 16px;font:600 20px Inter;margin:26px 0 30px;outline:none}
+.pop .row{display:flex;gap:12px;justify-content:center}
+.pop .row .btn{position:relative;width:150px;height:56px}
+@media(max-width:760px){.side{display:none}}
+@media(max-width:520px){html,body{overflow:hidden}body{padding:0;background:#fff;gap:0;height:100vh;min-height:0}#phone{box-shadow:none;border-radius:0}}
+body.full{padding:0;background:#fff;gap:0;overflow:hidden;height:100vh;min-height:0}body.full .side{display:none}body.full #phone{box-shadow:none;border-radius:0}
+</style>
+</head>
+<body>
+<div class="side">
+<h1>OY – Crew am Tisch</h1>
+<div id="jump"></div>
+<small>Schrift: Inter als Ersatz für PP Neue Montreal.</small>
+</div>
+
+<div id="wrap"><div id="phone">
+<div class="toast" id="toast"></div>
+
+<!-- Welcome -->
+<section class="scr" id="s_welcome">
+ <div class="h1" style="top:88px;height:280px">Wilkommen<br>auf den<br>Färöer<br>Inseln!</div>
+ <img id="bird1" class="a" src="vogel-lauf.svg" style="left:16px;top:465px;width:360px">
+ <button class="info" data-sheet="1" aria-label="Info"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:87px;top:744px" data-go="rennen">%BTN%<span>Los gehts!</span></button>
+</section>
+
+<!-- So geht's -->
+<section class="scr" id="s_sogehts">
+ <div class="h1" style="top:88px">So geht's</div>
+ <div class="h2" style="top:158px">18 Inseln. Eine Crew.</div>
+ <div class="a" id="steps1" style="left:0;top:290px;width:393px"></div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:87px;top:744px" data-go="crew">%BTN%<span>Verstanden</span></button>
+</section>
+
+<!-- Crew -->
+<section class="scr" id="s_crew">
+ <div class="h1" style="top:88px">OY Crew</div>
+ <div class="h2" style="top:158px">Wer ist an Board?</div>
+ <div class="seat" data-role="K" style="left:58px;top:261px"></div>
+ <div class="seat" data-role="F" style="left:216px;top:261px"></div>
+ <div class="seat" data-role="B" style="left:58px;top:407px"></div>
+ <div class="seat" data-role="M" style="left:216px;top:407px"></div>
+ <div class="plus" id="plus">+</div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:87px;top:744px" data-go="insel">%BTN%<span>Los gehts!</span></button>
+</section>
+
+<!-- Insel -->
+<section class="scr" id="s_insel">
+ <img class="a" src="map.svg" alt="" style="left:0;top:0;width:393px;height:852px">
+ <div class="ring" style="left:23.7px;top:129.9px;width:109px;height:109px"></div>
+ <div class="h1" style="top:444px;height:210px;pointer-events:none">Leg dein<br>Handy auf<br>eine Insel.</div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+</section>
+
+<!-- Loading -->
+<section class="scr" id="s_loading">
+ <div class="a" style="left:57px;top:381px;width:280px;height:90px">
+  <div class="fillw" id="lf"></div>
+  <svg class="bar" viewBox="0 76 282 14" style="top:76px;width:282px;height:14px" fill="none">%LOADBAR%</svg>
+  <div id="fps"></div>
+ </div>
+</section>
+
+<!-- Spiel erklärt -->
+<section class="scr" id="s_spiel">
+ <img class="a" src="map.svg" alt="" style="left:0;top:0;width:393px;height:852px">
+ <div class="ring" style="left:23.7px;top:129.9px;width:109px;height:109px"></div>
+ <div class="a" id="spSheet" style="left:0;top:0;width:393px;height:852px;pointer-events:none;user-select:none;-webkit-user-select:none;touch-action:none">
+ <div class="a" style="left:0;top:288px;width:393px;height:564px;background:#fff;border-radius:36px 36px 0 0;border-top:1.5px solid #d0d0d0"></div>
+ <div class="a" style="left:111px;top:299px;width:170px;height:3px;background:#bdbdbd;border-radius:2px"></div>
+ <div class="h1" style="top:322px;font-size:56px;line-height:67px">Thorshavn</div>
+ <div class="h2" style="top:380px;font-size:26px;line-height:31px;color:#000;letter-spacing:-.01em">Flüsterpost auf Färöisch</div>
+ <div class="a" id="steps3" style="left:0;top:452px;width:393px;--navy:#000"></div>
+ <button class="btn o" style="left:25px;top:745px;width:166px" data-go="insel"><svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:168px">%BTNO%</svg><span>Zurück</span></button>
+ <button class="btn" style="left:203px;top:745px;width:166px" data-go="anhoeren"><svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:168px">%BTNP%</svg><span>Starten</span></button>
+ </div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+</section>
+
+<!-- Anhören -->
+<section class="scr" id="s_anhoeren">
+ <div class="dots" data-n="1"></div>
+ <div class="h1 blue" style="top:88px">Kapitän</div>
+ <div class="h2" style="top:158px;height:76px">Halt das Handy ans Ohr und drücke auf starten.</div>
+ <div class="a" id="kapw" style="left:72px;top:353px;width:288px;height:293px"><div id="kap" style="width:288px;height:293px"><svg viewBox="0 0 800 811" style="width:100%;height:100%;overflow:visible"><defs><clipPath id="lbclip"><polygon points="124,206 522,206 522,236 124,236"/></clipPath></defs><image href="vogel-kapitaen.svg" width="800" height="811"/><rect x="122" y="209" width="400" height="27" fill="#fff"/><polygon class="wedge" points="522,208 126,208 126,266" fill="#fff"/><g class="lb"><image href="vogel-kapitaen.svg" width="800" height="811" clip-path="url(#lbclip)"/></g></svg></div></div>
+ <div class="a" id="bubble" style="left:24px;top:301px;width:172px;height:78px;transition:.3s">
+  <svg viewBox="0 0 172 78" width="172" height="78" fill="none"><path d="M6 8C30 2 120 2 160 8C168 22 168 40 160 54C130 60 112 56 100 56L96 74L82 56C50 58 20 60 8 54C0 40 0 22 6 8Z" fill="#fff" stroke="#222" stroke-width="3" stroke-linejoin="round"/></svg>
+  <span id="bt" class="a" style="left:0;right:0;top:18px;text-align:center;font:600 20px Inter;color:#222">bla bla bla</span>
+ </div>
+ <div class="a" id="cnt" style="left:145px;top:654px;width:104px;text-align:center;font:600 20px/24px Inter;color:#0d0d0d;letter-spacing:-.01em">1/2</div>
+ <button class="a" id="play" style="left:145px;top:687px;width:104px;height:104px;border:none;background:none;cursor:pointer">
+  <svg viewBox="0 0 106 105" width="106" height="105" style="position:absolute;left:-1px;top:-1px;overflow:visible" fill="none">%PLAYBG%<g id="pi">%PLAYI%</g><g id="pp" style="display:none"><rect x="36" y="34" width="13" height="37" rx="4" fill="#fff" stroke="#fff" stroke-width="2.5"/><rect x="60" y="34" width="13" height="37" rx="4" fill="#fff" stroke="#fff" stroke-width="2.5"/></g></svg>
+ </button>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+</section>
+
+<!-- Flüstern -->
+<section class="scr" id="s_fluestern">
+ <div class="dots" data-n="2"></div>
+ <div class="h1" style="top:88px">Flüstern</div>
+ <div class="h2" style="top:158px">Gib das Wort leise weiter.</div>
+ <div class="a" style="left:16px;top:250px;width:361px;height:360px">
+  <div class="ring" id="pring" style="left:111px;top:-5px;width:140px;height:140px;border-color:#000;border-width:3px;transition:left .8s cubic-bezier(.5,0,.2,1),top .8s cubic-bezier(.5,0,.2,1)"></div>
+  <div class="seat" data-role="K" style="left:121px;top:25px"></div>
+  <div class="seat" data-role="F" style="left:226px;top:130px"></div>
+  <div class="seat" data-role="B" style="left:121px;top:235px"></div>
+  <div class="seat" data-role="M" style="left:16px;top:130px"></div>
+  <svg class="a" style="left:136px;top:21px" width="88" height="88" viewBox="0 0 88 88" fill="none"><path d="M44 3C65 2 85 20 85 44C85 67 66 86 43 85C20 84 3 66 3 44C3 22 22 4 44 3Z" stroke="#000" stroke-width="3.5" stroke-linecap="round"/></svg>
+ </div>
+ <div class="a navy" style="left:16px;top:630px;width:361px;font-size:22px;line-height:27px;letter-spacing:-.01em">Im Uhrzeigersinn, beginnend beim Kapitän.</div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:87px;top:744px" data-go="laut">%BTN%<span>Weiter</span></button>
+</section>
+
+<!-- Sag es laut -->
+<section class="scr" id="s_laut">
+ <div class="dots" data-n="3"></div>
+ <div id="conf" class="a" style="left:0;top:0;width:393px;height:852px;pointer-events:none;overflow:hidden"></div>
+ <div class="h1 blue" style="top:88px">Matrose</div>
+ <div class="h2" style="top:158px;font-weight:600">Sag es laut.</div>
+ <svg class="card" style="left:17px;top:284px" width="363" height="171" viewBox="0 0 363 171" fill="none"><path d="M32.4 1.9 C39.6 1.1 53.2 1.5 63.2 1.6 C73.2 1.7 82.9 2.3 92.5 2.6 C102.1 2.8 111.1 3.0 120.7 3.0 C130.3 3.1 140.4 3.0 150.3 2.8 C160.2 2.6 170.0 1.5 180.1 1.7 C190.2 1.9 201.0 4.0 211.0 4.0 C220.9 4.1 229.7 2.0 239.7 2.1 C249.7 2.2 260.9 4.3 271.0 4.4 C281.1 4.5 290.5 3.1 300.5 2.7 C310.6 2.2 324.5 1.2 331.5 1.5 C338.5 1.9 339.5 3.1 342.6 4.6 C345.7 6.1 347.7 7.6 350.1 10.6 C352.5 13.6 355.6 18.7 357.1 22.5 C358.6 26.3 358.4 25.8 359.0 33.3 C359.5 40.8 360.2 56.2 360.4 67.6 C360.6 79.0 360.5 90.0 360.2 101.6 C359.8 113.2 358.9 129.1 358.6 137.1 C358.3 145.0 359.6 145.5 358.3 149.2 C357.0 153.0 353.4 156.8 350.6 159.5 C347.8 162.1 344.6 163.6 341.3 165.1 C338.1 166.6 337.9 168.1 330.9 168.6 C324.0 169.2 309.5 168.1 299.5 168.2 C289.4 168.3 280.3 169.4 270.7 169.2 C261.0 169.0 251.3 167.7 241.6 167.3 C232.0 166.9 222.8 166.5 212.7 166.8 C202.7 167.0 191.6 168.6 181.2 168.8 C170.9 169.0 160.8 168.0 150.7 168.0 C140.6 167.9 130.2 168.5 120.6 168.5 C111.1 168.6 102.7 168.4 93.2 168.2 C83.8 168.0 73.8 167.4 63.9 167.4 C54.0 167.4 40.6 168.6 33.6 168.3 C26.6 168.0 25.2 166.9 21.8 165.6 C18.3 164.3 15.6 163.2 12.9 160.6 C10.1 158.0 7.1 153.7 5.2 150.0 C3.3 146.3 1.9 146.2 1.6 138.6 C1.3 131.1 3.1 116.5 3.5 104.6 C3.9 92.7 4.2 79.2 4.0 67.3 C3.9 55.5 2.7 41.2 2.6 33.5 C2.6 25.9 2.4 25.2 3.8 21.4 C5.1 17.6 8.0 13.1 10.7 10.6 C13.4 8.0 16.5 7.6 20.1 6.1 C23.7 4.7 25.3 2.6 32.4 1.9Z" fill="#fff" stroke="#0d0d0d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+ <div class="a" id="ph" style="left:41px;top:305px;font:400 20px Inter;color:#6b6b6b">Dein Wort</div>
+ <div id="slots"></div>
+ <input id="guess" maxlength="5" autocomplete="off" aria-label="Dein Wort">
+ <svg class="card" style="left:22px;top:484px" width="360" height="105" viewBox="0 0 360 105" fill="none"><path d="M30.2 3.1 C36.6 3.1 50.2 3.6 60.4 3.3 C70.5 3.1 81.3 1.5 91.0 1.6 C100.7 1.7 109.1 4.0 118.8 4.1 C128.6 4.2 139.0 2.3 149.4 2.1 C159.9 2.0 171.3 2.8 181.6 2.9 C191.8 3.0 201.1 3.1 210.9 2.9 C220.6 2.8 230.2 1.7 240.0 1.9 C249.9 2.1 260.0 3.9 269.8 4.2 C279.7 4.5 289.3 4.2 299.3 3.8 C309.2 3.3 322.7 1.3 329.5 1.6 C336.4 1.9 337.4 4.1 340.5 5.4 C343.6 6.8 345.6 7.2 348.2 9.7 C350.7 12.2 354.4 16.4 356.0 20.2 C357.6 23.9 357.4 23.0 357.7 32.2 C358.0 41.4 358.2 66.4 357.7 75.3 C357.2 84.3 356.0 82.4 354.5 85.7 C353.0 89.0 350.9 93.0 348.6 95.2 C346.4 97.3 344.4 97.6 340.9 98.6 C337.5 99.6 334.5 100.6 327.8 101.1 C321.1 101.6 310.4 101.8 300.7 101.8 C291.0 101.8 280.0 101.4 269.8 101.4 C259.6 101.3 249.7 101.5 239.6 101.6 C229.5 101.8 219.2 102.0 209.3 102.3 C199.4 102.5 190.0 103.1 180.3 103.3 C170.5 103.5 160.6 103.3 150.8 103.4 C141.0 103.4 131.5 104.0 121.5 103.6 C111.6 103.2 101.1 100.9 91.1 100.9 C81.2 100.9 71.8 103.3 62.0 103.5 C52.1 103.7 39.1 103.0 32.3 102.2 C25.5 101.5 24.3 100.3 21.0 98.9 C17.6 97.6 15.0 96.6 12.3 94.0 C9.5 91.4 5.8 86.4 4.4 83.3 C3.1 80.2 4.6 84.1 4.1 75.6 C3.7 67.0 1.6 41.4 1.7 32.0 C1.8 22.6 3.4 22.5 4.8 19.2 C6.3 15.9 7.8 14.6 10.5 12.1 C13.3 9.5 18.2 5.2 21.5 3.7 C24.7 2.2 23.7 3.2 30.2 3.1Z" fill="#fff" stroke="#0d0d0d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+ <button class="a" id="orig" style="left:46px;top:510px;width:52px;height:52px;border-radius:50%;background:#0d0d0d;border:none;cursor:pointer"><svg viewBox="0 0 18 20" width="18" height="20" style="margin-left:3px"><path d="M2 1.5L16 10L2 18.5Z" fill="#fff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></button>
+ <div class="a" style="left:118px;top:512px;font:700 22px/27px Inter;color:#0d0d0d">Auflösung</div>
+ <div class="a" style="left:118px;top:542px;font:400 18px/22px Inter;color:#6b6b6b">Original anhören</div>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn o" style="left:25px;top:745px;width:166px" data-go="anhoeren"><svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:168px">%BTNO%</svg><span>Zurück</span></button>
+ <button class="btn" style="left:203px;top:745px;width:166px" id="weiterL"><svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:168px">%BTNP%</svg><span>Weiter</span></button>
+</section>
+
+<!-- Auflösung -->
+<section class="scr" id="s_aufloesung">
+ <div class="dots" data-n="4"></div>
+ <div class="a" style="left:24px;top:124px;width:345px;height:264px;border-radius:132px;background:#eef4f2;overflow:hidden;display:grid;place-items:center"><img id="pf" src="puffin.svg" alt="" style="height:300px;margin-top:20px;display:none"><div id="heli" style="position:absolute;left:0;top:0;width:305px;height:264px;cursor:pointer"><img src="heli-bird.png" alt="" width="305" height="264" style="display:block"><img id="jaw" src="heli-jaw.png" alt="" style="position:absolute;left:183px;top:112px;width:83px;transform-origin:10px 14px"></div></div>
+ <div id="aufWord" class="a blue" style="left:24px;top:412px;width:345px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:71px">Tjaldur</div>
+ <div class="a navy" style="left:32px;top:500px;width:329px;text-align:center;font-size:19px;line-height:25px" id="aufDe">Färöisch für «Papageitaucher»</div>
+ <div class="a navy" style="left:32px;top:582px;width:329px"><div style="font:600 22px/26px Inter;letter-spacing:-.01em">Bird Fact</div><div id="aufFact" style="font:400 18px/24px Inter;margin-top:10px">Papageitaucher «fliegen» auch unter Wasser: Sie jagen Fische mit kräftigen Flügelschlägen.</div></div>
+ <button class="info" style="left:333px" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:87px;top:744px" data-go="skal">%BTN%<span>Weiter</span></button>
+</section>
+
+<!-- Skál -->
+<section class="scr" id="s_skal">
+ <div class="dots" data-n="5"></div>
+ <div class="h2" style="top:88px">Tórshavn geschafft</div>
+ <div class="a blue" style="left:16px;top:125px;font-size:120px;line-height:144px;font-weight:700;letter-spacing:-.04em">Skál!</div>
+ <div id="chillw" class="a chill" style="left:61px;top:249px;width:279px;height:276px" onclick="flowerGo()"><img src="chill-body.svg" alt=""><img id="wng" src="chill-wing.svg" alt="" style="transform-origin:50% 65%"><img id="flw" src="chill-flower.svg" alt="" style="transform-origin:43.9% 45.9%"></div>
+ <div class="a" style="left:16px;top:544px;width:361px;color:var(--navy);font-size:22px">
+  <div style="border-top:1px solid #d9d9d9;border-bottom:1px solid #d9d9d9;padding:14px 0;display:flex;justify-content:space-between"><span>Neuer Kapitän</span><b style="font-weight:600" id="skalNew">Fischer</b></div>
+  <div style="border-bottom:1px solid #d9d9d9;padding:14px 0;display:flex;justify-content:space-between"><span>Inseln</span><b style="font-weight:600">2 / 18</b></div>
+ </div>
+ <button id="nextWord" class="a" style="left:16px;top:688px;width:361px;height:36px;border:none;background:none;text-align:center;font:600 20px/24px Inter;cursor:pointer;color:#000"><span style="position:relative;display:inline-block">Noch ein Wort<svg viewBox="0 0 124 9" preserveAspectRatio="none" height="9" style="position:absolute;left:-3px;bottom:-5px;width:calc(100% + 6px);overflow:visible" fill="none"><path d="M2 5.2C14 3.1 22 6.4 36 4.6C50 2.8 58 6.1 72 4.4C86 2.7 96 5.9 110 4.1C115 3.6 119 4.3 122 4.8" stroke="#000" stroke-width="2.6" stroke-linecap="round"/></svg></span></button>
+ <button class="info" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
+ <button class="btn" style="left:86px;top:740px" data-go="insel">%BTN%<span>Nächste Insel</span></button>
+</section>
+
+<div class="pop" id="pop"><div>
+ <h3>Crew-Mitglied</h3>
+ <div class="av" id="av"></div><small style="display:block;text-align:center;font:500 13px Inter;color:#1840B4">Tippe aufs Bild für ein Profilbild</small>
+ <input type="file" id="file" accept="image/*" style="display:none">
+ <input type="text" id="nm" maxlength="12" placeholder="Name" autocomplete="off">
+ <div class="row"><button class="btn o" id="pcancel">%BTNO_S%<span>Abbrechen</span></button><button class="btn" id="psave">%BTNP_S%<span>Speichern</span></button></div>
+</div></div>
+<div class="sheet" id="sheet"><div>
+ <div class="h1" style="top:28px">So geht's</div>
+ <div class="h2" style="top:98px">18 Inseln. Eine Crew.</div>
+ <div class="a" id="steps2" style="left:0;top:230px;width:393px"></div>
+ <button class="btn" id="sheetClose" style="left:87px;top:684px">%BTN%<span>Zurück</span></button>
+</div></div>
+</div></div>
+
+<script>
+(function(){
+var SV={
+ btnP:'<path d="M110.188 2.618C128.318 2.298 150.578 1.468 165.528 1.308C180.478 1.138 191.878 0.558 199.888 1.638C207.908 2.728 210.318 4.368 213.608 7.798C216.898 11.228 218.358 18.658 219.628 22.218C220.898 25.778 221.268 26.898 221.228 29.148C221.188 31.398 220.648 32.188 219.378 35.718C218.118 39.248 216.938 47.028 213.638 50.338C210.338 53.648 208.668 54.738 199.588 55.588C190.498 56.438 175.838 55.418 159.138 55.448C142.438 55.488 118.268 55.618 99.378 55.808C80.498 55.998 58.798 56.538 45.808 56.598C32.818 56.658 27.838 57.288 21.458 56.178C15.078 55.078 10.908 53.318 7.548 49.958C4.188 46.608 2.248 39.488 1.308 36.058C0.368 32.628 1.878 31.758 1.918 29.388C1.948 27.008 0.568 25.338 1.538 21.788C2.518 18.228 4.458 11.288 7.768 8.048C11.078 4.808 13.228 3.138 21.388 2.328C29.548 1.528 41.918 3.178 56.718 3.228C71.518 3.268 92.058 2.938 110.188 2.618Z"',
+ info:'<path d="M24.685 2.512C22.255 1.402 19.405 1.072 16.785 1.102C14.165 1.122 11.335 1.512 8.965 2.662C6.605 3.812 3.895 5.742 2.585 8.002C1.265 10.262 1.135 13.452 1.105 16.202C1.075 18.952 1.155 22.122 2.385 24.522C3.615 26.912 6.085 29.172 8.485 30.582C10.885 31.992 13.995 32.932 16.785 32.972C19.575 33.012 22.815 32.212 25.215 30.802C27.615 29.392 29.825 26.942 31.175 24.512C32.525 22.082 33.295 18.992 33.335 16.202C33.365 13.412 32.835 10.052 31.385 7.772C29.945 5.492 27.125 3.622 24.685 2.512Z" fill="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#000"/><path d="M19.1 10.6C18.57 10.6 17.5 11.67 17.5 12.2C17.5 12.73 18.57 13.8 19.1 13.8C19.63 13.8 20.7 12.73 20.7 12.2C20.7 11.67 19.63 10.6 19.1 10.6Z" fill="#000" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/><path d="M19.4 18.1C19 21.1 19.7 24.1 19.2 27.6" stroke-width="3" stroke-linecap="round" stroke="#000"/>',
+ seat:function(l,n,on){return '<svg viewBox="0 0 120 117" fill="none"><path d="M59.984 2.547C66.404 2.607 73.554 2.607 79.124 5.387C84.704 8.177 90.294 13.717 93.414 19.247C96.544 24.767 98.174 32.287 97.874 38.547C97.584 44.807 94.814 51.377 91.654 56.827C88.484 62.287 84.154 67.827 78.884 71.277C73.604 74.727 66.194 77.657 59.984 77.507C53.774 77.367 46.914 73.817 41.604 70.387C36.284 66.957 31.364 62.247 28.114 56.947C24.864 51.637 22.004 44.627 22.094 38.547C22.194 32.467 25.584 26.057 28.664 20.467C31.754 14.877 35.404 7.997 40.624 5.007C45.844 2.027 53.564 2.487 59.984 2.547Z" fill="#E0F1EB" stroke="#0B2545" stroke-width="1" stroke-linejoin="round"/><text x="60" y="48.7" text-anchor="middle" font-family="Inter" font-size="24" font-weight="600" fill="#0B2545">'+l+'</text><text x="60" y="104.7" text-anchor="middle" font-family="Inter" font-size="13" font-weight="500" fill="#0B2545">'+n+'</text></svg>'},
+ loadbar:'<path d="M271.735 76.818C281.215 77.018 275.135 77.508 276.015 78.238C276.895 78.958 277.065 80.138 277.015 81.158C276.955 82.178 276.525 83.458 275.665 84.358C274.805 85.258 281.295 86.318 271.845 86.568C262.385 86.828 236.475 85.978 218.955 85.878C201.435 85.788 184.445 85.998 166.715 86.008C148.985 86.018 130.545 86.008 112.585 85.968C94.625 85.928 76.715 85.728 58.975 85.778C41.235 85.838 15.505 86.508 6.155 86.278C-3.185 86.048 3.685 85.218 2.905 84.418C2.125 83.628 1.585 82.698 1.485 81.538C1.385 80.368 1.465 78.158 2.305 77.408C3.145 76.658 -3.045 77.248 6.505 77.008C16.065 76.778 41.915 76.088 59.625 76.008C77.345 75.928 95.025 76.498 112.785 76.518C130.535 76.538 148.415 76.028 166.135 76.118C183.865 76.208 201.515 76.958 219.115 77.078C236.715 77.188 262.255 76.628 271.735 76.818Z" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#000"/>',
+ playbg:'<path d="M52.496 1.059C59.766 0.919 67.856 0.809 74.516 3.529C81.186 6.249 87.776 11.659 92.496 17.359C97.216 23.069 101.156 30.539 102.866 37.759C104.576 44.989 104.456 53.489 102.736 60.729C101.016 67.969 97.296 75.549 92.566 81.209C87.836 86.869 81.046 91.469 74.366 94.669C67.686 97.869 59.846 100.309 52.496 100.429C45.146 100.549 36.636 98.839 30.286 95.379C23.936 91.919 19.096 85.419 14.386 79.649C9.676 73.879 3.966 67.729 2.046 60.769C0.126 53.819 1.116 45.159 2.866 37.929C4.616 30.699 7.886 22.999 12.556 17.409C17.226 11.809 24.226 7.099 30.876 4.379C37.536 1.649 45.226 1.199 52.496 1.059Z" fill="#000" stroke="#000" stroke-width="2" stroke-linecap="round"/>',
+ playi:'<path d="M40.304 34.279C37.894 35.909 39.744 45.379 39.744 50.929C39.744 56.479 37.744 66.129 40.304 67.579C42.854 69.019 50.164 62.299 55.094 59.619C60.034 56.939 67.524 53.269 69.904 51.479C72.274 49.689 71.964 50.619 69.344 48.889C66.724 47.159 59.014 43.559 54.174 41.119C49.334 38.679 42.704 32.639 40.304 34.279Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'
+};
+var btnFill=SV.btnP+' fill="#000" stroke-width="2" stroke-linecap="round" stroke="#000"/>';
+var btnOut=SV.btnP+' fill="#fff" stroke-width="2" stroke-linecap="round" stroke="#000"/>';
+var BTN='<svg viewBox="0 0 223 58" fill="none">'+btnFill+'</svg>';
+var seats={K:SV.seat('K','Kapitän'),F:SV.seat('F','Fischer'),B:SV.seat('B','Bootsfrau'),M:SV.seat('M','Matrose')};
+var wrapEl=document.getElementById('wrap');var html=wrapEl.innerHTML;
+html=html.replace(/%INFO%/g,SV.info).replace(/%BTNO_S%/g,'<svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:152px">'+btnOut+'</svg>').replace(/%BTNP_S%/g,'<svg viewBox="0 0 223 58" preserveAspectRatio="none" style="width:152px">'+btnFill+'</svg>').replace(/%BTNO%/g,btnOut).replace(/%BTNP%/g,btnFill)
+ .replace(/%BTN%/g,BTN).replace(/%SEAT_K%/g,seats.K).replace(/%SEAT_F%/g,seats.F).replace(/%SEAT_B%/g,seats.B).replace(/%SEAT_M%/g,seats.M)
+ .replace(/%LOADBAR%/g,SV.loadbar).replace(/%PLAYBG%/g,SV.playbg).replace(/%PLAYI%/g,SV.playi);
+wrapEl.innerHTML=html;
+
+
+// ---- Crew-Profile
+var crew={K:{name:'Kapitän',img:null,def:'Kapitän'},F:{name:'Fischer',img:null,def:'Fischer'},B:{name:'Bootsfrau',img:null,def:'Bootsfrau'},M:{name:'Matrose',img:null,def:'Matrose'}};
+var BLOB='M59.984 2.547C66.404 2.607 73.554 2.607 79.124 5.387C84.704 8.177 90.294 13.717 93.414 19.247C96.544 24.767 98.174 32.287 97.874 38.547C97.584 44.807 94.814 51.377 91.654 56.827C88.484 62.287 84.154 67.827 78.884 71.277C73.604 74.727 66.194 77.657 59.984 77.507C53.774 77.367 46.914 73.817 41.604 70.387C36.284 66.957 31.364 62.247 28.114 56.947C24.864 51.637 22.004 44.627 22.094 38.547C22.194 32.467 25.584 26.057 28.664 20.467C31.754 14.877 35.404 7.997 40.624 5.007C45.844 2.027 53.564 2.487 59.984 2.547Z';
+var cid=0;
+function seatSvg(r,wh){var FILL=wh?'#fff':'#E0F1EB',SW=wh?3:1,TC=wh?'#000':'#0B2545';var c=crew[r],id='cp'+(cid++),ini=(c.name||c.def).charAt(0).toUpperCase();
+ var inner=c.img?'<defs><clipPath id="'+id+'"><path d="'+BLOB+'"/></clipPath></defs><path d="'+BLOB+'" fill="'+FILL+'"/><image href="'+c.img+'" x="20" y="0" width="80" height="80" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/><path d="'+BLOB+'" fill="none" stroke="'+TC+'" stroke-width="'+SW+'"/>'
+  :'<path d="'+BLOB+'" fill="'+FILL+'" stroke="'+TC+'" stroke-width="'+SW+'" stroke-linejoin="round"/><text x="60" y="48.7" text-anchor="middle" font-family="Inter" font-size="24" font-weight="600" fill="'+TC+'">'+ini+'</text>';
+ var txt=(c.name||c.def).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ return '<svg viewBox="0 0 120 117" fill="none">'+inner+'<text x="60" y="104.7" text-anchor="middle" font-family="Inter" font-size="13" font-weight="500" fill="'+TC+'">'+txt+'</text></svg>'}
+function renderSeats(){[].forEach.call(document.querySelectorAll('.seat'),function(el){el.innerHTML=seatSvg(el.dataset.role,!!el.closest('#s_fluestern'))});
+ var f=document.getElementById('skalNew');if(f)f.textContent=crew.F.name||crew.F.def}
+var editing=null,tmpImg=null;
+function openPop(r){editing=r;tmpImg=crew[r].img;$('nm').value=crew[r].name;drawAv();$('pop').classList.add('on')}
+function drawAv(){var r=editing,c=crew[r],id='cp'+(cid++);var save=c.img;c.img=tmpImg;var ini=(($('nm').value||c.def).charAt(0)||'?').toUpperCase();
+ var svg=tmpImg?'<svg viewBox="0 0 110 110"><defs><clipPath id="'+id+'"><path transform="translate(-17 -1) scale(1.2)" d="'+BLOB+'"/></clipPath></defs><path transform="translate(-17 -1) scale(1.2)" d="'+BLOB+'" fill="#E0F1EB"/><image href="'+tmpImg+'" x="10" y="2" width="90" height="90" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/><path transform="translate(-17 -1) scale(1.2)" d="'+BLOB+'" fill="none" stroke="#0B2545" stroke-width="1"/></svg>'
+  :'<svg viewBox="0 0 110 110"><path transform="translate(-17 -1) scale(1.2)" d="'+BLOB+'" fill="#E0F1EB" stroke="#0B2545" stroke-width="1" stroke-linejoin="round"/><text x="55" y="60" text-anchor="middle" font-family="Inter" font-size="44" font-weight="400" fill="#0B2545">+</text></svg>';
+ c.img=save;$('av').innerHTML=svg}
+$('av').onclick=function(){$('file').click()};
+$('nm').addEventListener('input',function(){if(!tmpImg)drawAv()});
+$('file').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var im=new Image();im.onload=function(){var s=160,cv=document.createElement('canvas');cv.width=cv.height=s;var x=cv.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,s,s);tmpImg=cv.toDataURL('image/jpeg',.85);drawAv()};im.src=rd.result};rd.readAsDataURL(f);this.value=''});
+$('pcancel').onclick=function(){$('pop').classList.remove('on')};
+$('pop').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+$('psave').onclick=function(){var c=crew[editing];c.name=($('nm').value||'').trim()||c.def;c.img=tmpImg;renderSeats();saveState();$('pop').classList.remove('on');toast(c.name+' gespeichert')};
+$('s_crew').addEventListener('click',function(e){var el=e.target.closest('.seat');if(el)openPop(el.dataset.role)});
+renderSeats();
+
+$('nextWord').onclick=function(){setWord(wi+1);go('anhoeren')};
+var order=['welcome','sogehts','crew','insel','loading','spiel','anhoeren','fluestern','laut','aufloesung','skal'];
+var names={welcome:'Welcome',sogehts:"So geht's",crew:'Crew',insel:'Insel',loading:'Loading',spiel:'Spiel erklärt',anhoeren:'Anhören',fluestern:'Flüstern',laut:'Sag es laut',aufloesung:'Auflösung',skal:'Skál'};
+var cur=null,timers=[];
+function $(i){return document.getElementById(i)}
+function clr(){timers.forEach(clearTimeout);timers=[]}
+function toast(t){var e=$('toast');e.textContent=t;e.classList.add('show');timers.push(setTimeout(function(){e.classList.remove('show')},1700))}
+
+function wob(seed){var n=12,P=[],r=seed*7.3;function R(){r=(r*9301+49297)%233280;return r/233280}
+for(var i=0;i<n;i++){var a=i/n*Math.PI*2+(R()-.5)*.12,d=22+(R()-.5)*2.6;P.push([24+Math.cos(a)*d,24+Math.sin(a)*d])}
+var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);for(var i=0;i<n;i++){var p0=P[(i+n-1)%n],p1=P[i],p2=P[(i+1)%n],p3=P[(i+2)%n];
+d+='C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
+return '<svg viewBox="0 0 48 48"><path d="'+d+'Z" fill="#E0F1EB" stroke="#0B2545" stroke-width="1.6" stroke-linejoin="round"/></svg>'}
+var STEPS=['Bildet eure Crew – jede Person hat eine Rolle.','Legt das Handy auf eine Insel der Tischkarte.','Spielt das Minigame dieser Insel.','Skál! Dann segelt ihr zur nächsten Insel.'];
+['steps1','steps2'].forEach(function(id){var el=$(id);STEPS.forEach(function(s,i){var d=document.createElement('div');d.className='step';d.style.top=(i*76)+'px';d.style.left='16px';d.innerHTML='<b>'+wob(i+2)+'<span>'+(i+1)+'</span></b><p>'+s+'</p>';el.appendChild(d)})});
+['Der Kapitän hört das Wort.','Ihr flüstert es weiter.','Der Letzte sagt es laut.'].forEach(function(t,i){var d=document.createElement('div');d.className='step';d.style.top=(i*76)+'px';d.style.left='16px';d.innerHTML='<b>'+wob(i+5)+'<span>'+(i+1)+'</span></b><p>'+t+'</p>';$('steps3').appendChild(d)});
+[].forEach.call(document.querySelectorAll('.dots'),function(d){var n=+d.dataset.n;for(var i=1;i<=5;i++){var x=document.createElement('i');if(i<n)x.className='d';else if(i===n)x.className='c';d.appendChild(x)}});
+// dots for screens that show 5 steps: n from 1..5
+// footprints for loading
+var fp=[[8,24],[35,44],[62,23],[90,45],[116,23],[144,44],[172,25],[199,43],[227,25],[255,45]],fe=$('fps');
+fp.forEach(function(p,i){var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 13');s.setAttribute('class','fp');s.style.cssText='left:'+p[0]+'px;top:'+p[1]+'px;width:22px;height:12px;transition:opacity .2s';s.innerHTML='<path d="M2 7L12 4M12 4L19 1M12 4L22 5M12 4C13 7 16 10 20 11" stroke="#000" stroke-width="2.2" stroke-linecap="round" fill="none"/>';fe.appendChild(s)});
+
+function go(id){
+  try{if(id!=='anhoeren'&&id!=='laut'){wordAudio.pause()}}catch(e){}
+  if(id==='rennen'){if(cur!=='welcome')return go('sogehts');var b=$('bird1');if(b.classList.contains('run'))return;b.classList.add('run');timers.push(setTimeout(function(){go('sogehts')},1000));return}
+  clr();$('toast').classList.remove('show');
+  var from=cur;if(from==='crew')saveState();cur=id;
+  var bb=$('bird1');if(bb)bb.classList.remove('run');if(from&&from!==id){var f=$('s_'+from);f.classList.remove('on');f.classList.add('out');setTimeout(function(){f.classList.remove('out')},470)}
+  var s=$('s_'+id);$('phone').scrollLeft=0;$('phone').scrollTop=0;s.classList.remove('out');void s.offsetWidth;s.classList.add('on');
+  try{history.replaceState(null,'',location.pathname+'#'+id)}catch(e){}
+  [].forEach.call(document.querySelectorAll('#jump button'),function(b){b.classList.toggle('on',b.dataset.id===id)});
+  enter(id);
+}
+function enter(id){
+  if(id==='sogehts')revealSteps('steps1',500);
+  if(id==='spiel')revealSteps('steps3',450);
+  if(id==='aufloesung')timers.push(setTimeout(chompJaw,700));
+  if(id==='skal'){$('chillw').classList.remove('go');timers.push(setTimeout(flowerGo,900))}
+  if(id==='loading'){
+    var lf=$('lf');lf.style.transition='none';lf.style.width='0';void lf.offsetWidth;lf.style.transition='width 3s linear';lf.style.width='270px';
+    [].forEach.call(fe.children,function(c,i){c.style.opacity=0;timers.push(setTimeout(function(){c.style.opacity=1},200+i*280))});
+    timers.push(setTimeout(function(){go('spiel')},3300));
+  }
+  if(id==='anhoeren'){plays=0;showCnt();setPlay(false,true)}
+  if(id==='fluestern'){var pr=$('pring');pr.style.transition='none';moveRing(0);void pr.offsetWidth;pr.style.transition='';[1,2,3].forEach(function(k){timers.push(setTimeout(function(){moveRing(k)},k*2600))})}
+  if(id==='laut'){$('guess').value='';solved=false;render('')}
+}
+var playing=false;
+function setPlay(on,reset){
+  playing=on;$('pi').style.display=on?'none':'';$('pp').style.display=on?'':'none';
+  $('kap').classList.toggle('bob',on);$('kap').classList.toggle('talk',on);$('bt').textContent='bla bla bla';
+  if(reset)$('bt').textContent='bla bla bla';
+}
+var wordAudio=new Audio();wordAudio.preload='auto';wordAudio.src='tjaldur.mp3';var audioOK=false;
+wordAudio.addEventListener('canplaythrough',function(){audioOK=true});
+wordAudio.addEventListener('error',function(){audioOK=false});
+var SEATPOS=[[121,25],[226,130],[121,235],[16,130]];
+function moveRing(i){var r=$('pring');r.style.left=(SEATPOS[i][0]-10)+'px';r.style.top=(SEATPOS[i][1]-30)+'px'}
+var stepTimers=[];
+function revealSteps(id,delay){stepTimers.forEach(clearTimeout);stepTimers=[];var st=$(id).children;[].forEach.call(st,function(x){x.classList.remove('in')});[].forEach.call(st,function(x,i){stepTimers.push(setTimeout(function(){x.classList.add('in')},delay+i*600))})}
+function chompJaw(){var h=$('heli');h.classList.remove('chomp');void h.offsetWidth;h.classList.add('chomp')}
+function flowerGo(){var c=$('chillw');c.classList.remove('go');void c.offsetWidth;c.classList.add('go')}
+$('heli').addEventListener('click',chompJaw);
+var plays=0;
+function showCnt(){$('cnt').textContent=Math.min(plays+1,2)+'/2'}
+function finishHear(){plays++;setPlay(false);if(plays>=2){toast('Zweimal gehört ✓');timers.push(setTimeout(function(){go('fluestern')},1100))}else{showCnt();toast('Noch einmal anhören')}}
+$('play').onclick=function(){
+  if(playing){clr();try{wordAudio.pause();wordAudio.currentTime=0}catch(e){}setPlay(false);return}
+  setPlay(true);
+  if(audioOK){wordAudio.onended=function(){if(cur==='anhoeren')finishHear()};var p=wordAudio.play();if(p&&p.catch)p.catch(function(){timers.push(setTimeout(finishHear,3000))})}
+  else timers.push(setTimeout(finishHear,3000));
+};
+// words
+var WORDS=[
+ {w:'Tjaldur',de:'Austernfischer',fact:'Der Tjaldur ist der Nationalvogel der Färöer.',img:'vogel-tjaldur.svg',h:220,mt:0,slug:'tjaldur'},
+ {w:'Lundi',de:'Papageitaucher',fact:'Papageitaucher «fliegen» auch unter Wasser: Sie jagen Fische mit kräftigen Flügelschlägen.',img:'puffin.svg',h:300,mt:20,slug:'lundi',audio:'wort.mp3',heli:true},
+ {w:'Skúgvur',de:'Skua (Raubmöwe)',fact:'Skuas jagen anderen Seevögeln ihre Beute ab, statt selbst zu fischen.',img:'vogel-fliegend.svg',h:230,mt:0,slug:'skugvur'},
+ {w:'Havhestur',de:'Eissturmvogel',fact:'Eissturmvögel können ein stinkendes Magenöl spucken, um Feinde abzuwehren.',img:'vogel-schlafend.svg',h:230,mt:0,slug:'havhestur'}];
+var wi=0,WORD=WORDS[0];
+function norm(x){return x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ð/g,'d').replace(/ø/g,'o').replace(/æ/g,'ae')}
+function setWord(i){wi=i%WORDS.length;WORD=WORDS[wi];try{saveState()}catch(e){}
+ $('aufWord').textContent=WORD.w;$('aufDe').textContent='Färöisch für «'+WORD.de+'»';$('aufFact').textContent=WORD.fact;
+ var im=$('pf');im.style.display=WORD.heli?'none':'';$('heli').style.display=WORD.heli?'block':'none';im.src=WORD.img;im.style.height=WORD.h+'px';im.style.marginTop=WORD.mt+'px';
+ $('guess').maxLength=WORD.w.length;
+ try{wordAudio.src=WORD.audio||WORD.slug+'.mp3';audioOK=false;wordAudio.load()}catch(e){}}
+setWord(0);
+function render(v){
+  var s=$('slots');s.innerHTML='';var n=WORD.w.length,gap=n>6?6:10,w=(300-gap*(n-1))/n;
+  for(var i=0;i<n;i++){var x=45+i*(w+gap);var L=document.createElement('div');L.className='line';L.style.left=x+'px';L.style.width=w+'px';s.appendChild(L);
+   if(v[i]){var t=document.createElement('div');t.className='slot';t.style.left=x+'px';t.style.width=w+'px';t.textContent=v[i].toUpperCase();s.appendChild(t)}}
+  $('ph').style.display=v?'none':'';
+  if(document.activeElement===$('guess')&&v.length<n)s.querySelectorAll('.line')[v.length].classList.add('act');
+}
+var CONF=['M2 10Q6 1 10 10T18 10T26 10','M10 2V18M2 10H18M4 4L16 16M16 4L4 16','M2 15L8 4L14 15L20 4','M3 16L11 3L19 16Z','M10 2C16 2 18 8 14 13C10 18 3 14 4 8C5 4 8 3 11 4','M2 3C8 10 3 16 12 17','M3 10H17']; var CCOL=['#000','#0B2545','#0B2545','#000'];
+function confetti(){var c=$('conf');c.innerHTML='';
+  for(var i=0;i<22;i++){
+    var d=document.createElement('div');var sz=22+Math.random()*14,col=CCOL[i%CCOL.length];
+    d.style.cssText='position:absolute;left:'+(70+Math.random()*250)+'px;top:'+(350+Math.random()*60)+'px;width:'+sz+'px;height:'+sz+'px';
+    d.innerHTML='<svg viewBox="0 0 28 20" width="'+sz+'" height="'+sz*0.72+'" fill="none" stroke="'+col+'" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><path d="'+CONF[i%CONF.length]+'"/></svg>';
+    c.appendChild(d);
+    var dx=(Math.random()-.5)*300,dy=-(150+Math.random()*190),r=(Math.random()-.5)*540;
+    d.animate([{transform:'translate(0,0) scale(.3) rotate(0)',opacity:0},{opacity:1,offset:.12},{transform:'translate('+dx+'px,'+dy+'px) scale(1) rotate('+r+'deg)',opacity:1,offset:.62},{transform:'translate('+dx*1.25+'px,'+(dy+120)+'px) scale(.9) rotate('+r*1.4+'deg)',opacity:0}],{duration:4400+Math.random()*900,delay:Math.random()*300,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'});
+  }
+  setTimeout(function(){c.innerHTML=''},6000)}
+var solved=false;
+$('guess').addEventListener('input',function(){this.value=this.value.replace(/[^A-Za-zÁÐÍÓÚÝÆØáðíóúýæø]/g,'');render(this.value);
+  if(this.value.length===WORD.w.length){
+    if(norm(this.value)===norm(WORD.w)){if(!solved){solved=true;confetti()}}
+    else{var cd=document.querySelector('#s_laut svg.card');cd.classList.remove('shake');void cd.offsetWidth;cd.classList.add('shake')}
+  }else solved=false});
+$('guess').addEventListener('focus',function(){render(this.value)});$('guess').addEventListener('blur',function(){render(this.value)});
+$('slots').addEventListener('click',function(){$('guess').focus()});
+$('s_laut').addEventListener('click',function(e){if(e.target.closest('.card')||e.target.id==='ph')$('guess').focus()});
+$('weiterL').onclick=function(){go('aufloesung')};
+$('orig').onclick=function(){if(audioOK){wordAudio.onended=null;wordAudio.currentTime=0;wordAudio.play()}else toast('Original läuft … ▶')};
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go]');if(t)go(t.dataset.go);
+  var s=e.target.closest('[data-sheet]');if(s){$('sheet').classList.add('on');revealSteps('steps2',350)}
+});
+$('sheetClose').onclick=function(){$('sheet').classList.remove('on')};
+$('sheet').onclick=function(e){if(e.target===this)this.classList.remove('on')};
+function nfc(){if(cur==='insel')go('loading')}
+var nb=document.createElement('button');nb.textContent='NFC-Tag scannen (simuliert)';nb.style.marginTop='12px';nb.onclick=nfc;$('jump').parentNode.insertBefore(nb,$('jump').nextSibling);
+addEventListener('keydown',function(e){if(e.key==='n'||e.key==='N')nfc()});
+$('plus').onclick=function(){toast('Platz 5 gibt es nicht – max. 4')};
+var j=$('jump');order.forEach(function(id){var b=document.createElement('button');b.textContent=names[id];b.dataset.id=id;b.onclick=function(){go(id)};j.appendChild(b)});
+
+(function(){var sp=$('spSheet'),sc=$('s_spiel'),y0=null,dy=0,pid=null;
+sp.querySelectorAll('div,button').forEach(function(e){e.style.pointerEvents='auto'});
+sc.addEventListener('pointerdown',function(e){if(cur!=='spiel'||e.target.closest('button'))return;var r=sc.getBoundingClientRect(),k=r.width/393;if((e.clientY-r.top)/k<288)return;y0=e.clientY;dy=0;pid=e.pointerId;try{sc.setPointerCapture(pid)}catch(x){}sp.style.transition='none'});
+sc.addEventListener('pointermove',function(e){if(y0===null)return;var k=sc.getBoundingClientRect().width/393;dy=Math.max(0,(e.clientY-y0)/k);sp.style.transform='translateY('+dy+'px)'});
+function end(){if(y0===null)return;y0=null;sp.style.transition='transform .28s cubic-bezier(.3,.9,.3,1)';if(dy>90){sp.style.transform='translateY(600px)';timers.push(setTimeout(function(){go('insel');setTimeout(function(){sp.style.transition='none';sp.style.transform='none'},500)},220))}else sp.style.transform='none'}
+sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end)})();
+if(location.hostname.slice(-10)==='github.io'||/[?&]full\b/.test(location.search))document.body.classList.add('full');
+function fit(){var w=$('wrap'),H=window.innerHeight||document.documentElement.clientHeight||900,W=window.innerWidth||document.documentElement.clientWidth||600;var full=document.body.classList.contains('full'),mob=W<=520;
+ var kx,ky,cT=0,cB=0;
+ if(mob){cT=44;cB=30;var He=852-cT-cB;kx=ky=Math.min(W/393,H/He)}
+ else{var pd=full?0:40,k=Math.max(.35,Math.min(full?4:1,(H-pd)/852,(W-pd)/393));kx=ky=k}
+ w.style.transform='scale('+kx+','+ky+')';var m=-(852*(1-ky))/2;w.style.margin=(m-cT*ky)+'px '+(-(393*(1-kx))/2)+'px '+(m-cB*ky)+'px'}
+addEventListener('resize',fit);fit();setTimeout(fit,300);try{new ResizeObserver(fit).observe(document.documentElement)}catch(e){}
+/* ---- Zustand speichern (localStorage) + Einstieg per URL ---- */
+var LS='oy_crew_v1';
+var stateReady=false;
+function saveState(){if(!stateReady)return;try{localStorage.setItem(LS,JSON.stringify({crew:crew,wi:wi,t:Date.now()}))}catch(e){}}
+function loadState(){try{var d=JSON.parse(localStorage.getItem(LS)||'null');if(!d||!d.crew)return false;['K','F','B','M'].forEach(function(r){if(d.crew[r]){crew[r].name=d.crew[r].name||crew[r].def;crew[r].img=d.crew[r].img||null}});renderSeats();if(typeof d.wi==='number')setWord(d.wi);return true}catch(e){return false}}
+function clearState(){try{localStorage.removeItem(LS)}catch(e){}}
+var Q=new URLSearchParams(location.search),h=(location.hash||'').slice(1),hasState=false;
+/* QR-Code auf der Dose:  .../?start   (oder #start)  -> neues Spiel ab Welcome   */
+/* NFC-Tag auf der Insel: .../?nfc     (oder #nfc)    -> weiter ab Loading        */
+var isStart=Q.has('start')||h==='start',isNfc=Q.has('nfc')||Q.has('insel')||h==='nfc';
+if(isStart)clearState();else hasState=loadState();
+var target=isStart?'welcome':isNfc?(hasState?'loading':'welcome'):(order.indexOf(h)>-1?h:'welcome');
+if(!isStart&&!isNfc&&order.indexOf(h)<0)target='welcome';
+stateReady=true;
+go(target);
+})();
+</script>
+</body>
+</html>
