@@ -92,7 +92,7 @@ html{min-height:100%}body{font-family:Inter,system-ui,sans-serif;background:#ece
 .pop .row{display:flex;gap:12px;justify-content:center}
 .pop .row .btn{position:relative;width:150px;height:56px}
 @media(max-width:760px){.side{display:none}}
-@media(max-width:520px){body{padding:0;background:#fff;gap:0}#phone{box-shadow:none;border-radius:0}}
+@media(max-width:520px){html,body{overflow:hidden}body{padding:0;background:#fff;gap:0;height:100vh;min-height:0}#phone{box-shadow:none;border-radius:0}}
 body.full{padding:0;background:#fff;gap:0;overflow:hidden;height:100vh;min-height:0}body.full .side{display:none}body.full #phone{box-shadow:none;border-radius:0}
 </style>
 </head>
@@ -227,7 +227,7 @@ body.full{padding:0;background:#fff;gap:0;overflow:hidden;height:100vh;min-heigh
 <section class="scr" id="s_aufloesung">
  <div class="dots" data-n="4"></div>
  <div class="a" style="left:24px;top:124px;width:345px;height:264px;border-radius:132px;background:#eef4f2;overflow:hidden;display:grid;place-items:center"><img id="pf" src="puffin.svg" alt="" style="height:300px;margin-top:20px;display:none"><div id="heli" style="position:absolute;left:0;top:0;width:305px;height:264px;cursor:pointer"><img src="heli-bird.png" alt="" width="305" height="264" style="display:block"><img id="jaw" src="heli-jaw.png" alt="" style="position:absolute;left:183px;top:112px;width:83px;transform-origin:10px 14px"></div></div>
- <div id="aufWord" class="a blue" style="left:24px;top:412px;width:345px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:71px">Lundi</div>
+ <div id="aufWord" class="a blue" style="left:24px;top:412px;width:345px;text-align:center;font-size:64px;font-weight:700;letter-spacing:-.035em;line-height:71px">Tjaldur</div>
  <div class="a navy" style="left:32px;top:500px;width:329px;text-align:center;font-size:19px;line-height:25px" id="aufDe">Färöisch für «Papageitaucher»</div>
  <div class="a navy" style="left:32px;top:582px;width:329px"><div style="font:600 22px/26px Inter;letter-spacing:-.01em">Bird Fact</div><div id="aufFact" style="font:400 18px/24px Inter;margin-top:10px">Papageitaucher «fliegen» auch unter Wasser: Sie jagen Fische mit kräftigen Flügelschlägen.</div></div>
  <button class="info" style="left:333px" data-sheet="1"><svg viewBox="0 0 38 38" fill="none">%INFO%</svg></button>
@@ -364,7 +364,7 @@ function setPlay(on,reset){
   $('kap').classList.toggle('bob',on);$('kap').classList.toggle('talk',on);$('bt').textContent='bla bla bla';
   if(reset)$('bt').textContent='bla bla bla';
 }
-var wordAudio=new Audio();wordAudio.preload='auto';wordAudio.src='wort.mp3';var audioOK=false;
+var wordAudio=new Audio();wordAudio.preload='auto';wordAudio.src='tjaldur.mp3';var audioOK=false;
 wordAudio.addEventListener('canplaythrough',function(){audioOK=true});
 wordAudio.addEventListener('error',function(){audioOK=false});
 var SEATPOS=[[121,25],[226,130],[121,235],[16,130]];
@@ -385,8 +385,8 @@ $('play').onclick=function(){
 };
 // words
 var WORDS=[
- {w:'Lundi',de:'Papageitaucher',fact:'Papageitaucher «fliegen» auch unter Wasser: Sie jagen Fische mit kräftigen Flügelschlägen.',img:'puffin.svg',h:300,mt:20,slug:'lundi',heli:true},
  {w:'Tjaldur',de:'Austernfischer',fact:'Der Tjaldur ist der Nationalvogel der Färöer.',img:'vogel-lachend.svg',h:230,mt:0,slug:'tjaldur'},
+ {w:'Lundi',de:'Papageitaucher',fact:'Papageitaucher «fliegen» auch unter Wasser: Sie jagen Fische mit kräftigen Flügelschlägen.',img:'puffin.svg',h:300,mt:20,slug:'lundi',audio:'wort.mp3',heli:true},
  {w:'Skúgvur',de:'Skua (Raubmöwe)',fact:'Skuas jagen anderen Seevögeln ihre Beute ab, statt selbst zu fischen.',img:'vogel-fliegend.svg',h:230,mt:0,slug:'skugvur'},
  {w:'Havhestur',de:'Eissturmvogel',fact:'Eissturmvögel können ein stinkendes Magenöl spucken, um Feinde abzuwehren.',img:'vogel-schlafend.svg',h:230,mt:0,slug:'havhestur'}];
 var wi=0,WORD=WORDS[0];
@@ -395,7 +395,7 @@ function setWord(i){wi=i%WORDS.length;WORD=WORDS[wi];try{saveState()}catch(e){}
  $('aufWord').textContent=WORD.w;$('aufDe').textContent='Färöisch für «'+WORD.de+'»';$('aufFact').textContent=WORD.fact;
  var im=$('pf');im.style.display=WORD.heli?'none':'';$('heli').style.display=WORD.heli?'block':'none';im.src=WORD.img;im.style.height=WORD.h+'px';im.style.marginTop=WORD.mt+'px';
  $('guess').maxLength=WORD.w.length;
- try{wordAudio.src=wi===0?'wort.mp3':WORD.slug+'.mp3';audioOK=false;wordAudio.load()}catch(e){}}
+ try{wordAudio.src=WORD.audio||WORD.slug+'.mp3';audioOK=false;wordAudio.load()}catch(e){}}
 setWord(0);
 function render(v){
   var s=$('slots');s.innerHTML='';var n=WORD.w.length,gap=n>6?6:10,w=(300-gap*(n-1))/n;
@@ -446,10 +446,10 @@ function end(){if(y0===null)return;y0=null;sp.style.transition='transform .28s c
 sc.addEventListener('pointerup',end);sc.addEventListener('pointercancel',end)})();
 if(location.hostname.slice(-10)==='github.io'||/[?&]full\b/.test(location.search))document.body.classList.add('full');
 function fit(){var w=$('wrap'),H=window.innerHeight||document.documentElement.clientHeight||900,W=window.innerWidth||document.documentElement.clientWidth||600;var full=document.body.classList.contains('full'),mob=W<=520;
- var kx,ky;
- if(mob){kx=W/393;ky=H/852;if(ky>=kx)ky=kx;else if(ky<kx*.88){kx=ky}else{}}
+ var kx,ky,cT=0,cB=0;
+ if(mob){cT=44;cB=30;var He=852-cT-cB;kx=W/393;ky=H/He;if(ky>=kx)ky=kx;else if(ky<kx*.86){kx=ky}}
  else{var pd=full?0:40,k=Math.max(.35,Math.min(full?4:1,(H-pd)/852,(W-pd)/393));kx=ky=k}
- w.style.transform='scale('+kx+','+ky+')';w.style.margin=(-(852*(1-ky))/2)+'px '+(-(393*(1-kx))/2)+'px'}
+ w.style.transform='scale('+kx+','+ky+')';var m=-(852*(1-ky))/2;w.style.margin=(m-cT*ky)+'px '+(-(393*(1-kx))/2)+'px '+(m-cB*ky)+'px'}
 addEventListener('resize',fit);fit();setTimeout(fit,300);try{new ResizeObserver(fit).observe(document.documentElement)}catch(e){}
 /* ---- Zustand speichern (localStorage) + Einstieg per URL ---- */
 var LS='oy_crew_v1';
